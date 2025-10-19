@@ -55,8 +55,8 @@ const labels = {
   ca: 'number of major vessels (0-3) colored by flourosopy',
   thal: 'thal (0 = normal; 1 = fixed defect; 2 = reversable defect):',
 }
-const SERVER_URL = import.meta.env.VITE_SERVER_URL!;
-const SERVER_PORT = import.meta.env.VITE_SERVER_PORT!;
+const SERVER_URL = import.meta.env.VITE_BACKEND_SERVER_URL!;
+const SERVER_PORT = import.meta.env.VITE_BACKEND_SERVER_PORT!;
 
 export default function App() {
   const [values, setValues] = useState<featureType>(defaultFeatures);
@@ -80,7 +80,7 @@ export default function App() {
       val === '' ? 0 : Number(val)
     );
 
-    const res = await fetch(`${SERVER_URL}:${SERVER_PORT}/predict`, {
+    const res = await fetch(`${SERVER_URL as unknown as string}:${SERVER_PORT as unknown as string}/predict`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ features }),
